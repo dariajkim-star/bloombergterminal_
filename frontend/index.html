@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBD RESEARCH LAB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="topbar">
+  <div class="brand">IBD<span>&lt;RESEARCH LAB&gt;</span></div>
+  <div id="ticker">
+    <span class="tk">KOSPI <span class="up">2,891.34 +0.82%</span></span>
+    <span class="tk">USD/KRW <span class="dn">1,342.10 -0.31%</span></span>
+    <span class="tk">WTI <span class="up">78.42 +1.15%</span></span>
+    <span class="tk">US10Y <span class="dn">4.212 -0.8bp</span></span>
+    <span class="tk">VKOSPI <span class="up">14.82 +2.1%</span></span>
+  </div>
+  <div id="clock">--:--:--</div>
+</div>
+
+<div id="tabs">
+  <button data-screen="extract" class="active"><span class="fkey">F1</span>EXTRACT · 표/차트 추출</button>
+  <button data-screen="pipeline"><span class="fkey">F2</span>PIPELINE · 실적 파이프라인</button>
+  <button data-screen="altdata"><span class="fkey">F3</span>ALT-DATA · 대체데이터</button>
+  <button data-screen="dd"><span class="fkey">F4</span>DILIGENCE · DD 문서검증</button>
+  <button data-screen="deck"><span class="fkey">F5</span>DECK QC · 피치북 검수</button>
+</div>
+
+<div id="main">
+
+  <!-- F1 EXTRACT -->
+  <section class="screen active" id="screen-extract">
+    <div class="panel">
+      <div class="panel-head">DOCUMENT TABLE EXTRACTION — IR DECK / 사업보고서 / PDF</div>
+      <div class="panel-body">
+        <div class="controls">
+          <label class="filelabel">[ 파일 업로드: PDF / PNG / JPG ]
+            <input type="file" id="extract-file" accept=".pdf,.png,.jpg,.jpeg">
+          </label>
+          <span class="chk">PDF 페이지 <input class="num" type="number" id="extract-page" value="1" min="1"></span>
+          <span class="chk"><input type="checkbox" id="extract-ocr" checked> OCR 실행</span>
+          <button class="cmd" id="btn-extract-run">RUN &lt;GO&gt;</button>
+          <button class="cmd secondary" id="btn-extract-sample">샘플 IR 표로 데모</button>
+          <button class="cmd secondary" id="btn-extract-csv" style="display:none">CSV 다운로드</button>
+        </div>
+        <div class="spinner" id="extract-spin">PROCESSING ▮▮▮</div>
+        <div class="err" id="extract-err"></div>
+        <div class="grid2">
+          <div class="panel"><div class="panel-head">DETECTION OVERLAY</div>
+            <div class="panel-body"><img class="result-img" id="extract-img" alt=""></div></div>
+          <div class="panel"><div class="panel-head">EXTRACTED DATA</div>
+            <div class="panel-body" id="extract-out"><div class="hint">표 영역(주황) → 셀 격자(초록) → 셀별 OCR 순으로 처리됩니다. 텍스트 블록은 하늘색 박스.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F2 PIPELINE -->
+  <section class="screen" id="screen-pipeline">
+    <div class="panel">
+      <div class="panel-head">EARNINGS DATA PIPELINE — 표 추출 → OCR → QoQ → 컨센서스 BEAT/MISS</div>
+      <div class="panel-body">
+        <div class="controls">
+          <button class="cmd" id="btn-pipeline-run">번들 5개사 IR 배치 실행 &lt;GO&gt;</button>
+          <label class="filelabel">[ IR 이미지 여러 개 업로드 ]
+            <input type="file" id="pipeline-files" accept=".png,.jpg,.jpeg,.pdf" multiple>
+          </label>
+        </div>
+        <div class="spinner" id="pipeline-spin">BATCH PROCESSING ▮▮▮</div>
+        <div class="err" id="pipeline-err"></div>
+        <div id="pipeline-out"><div class="hint">PDF/이미지 수집 → OpenCV 표 분리 → OCR 숫자 추출 → pandas 정리 → QoQ 변화율 → 컨센서스 대비 beat/miss → 요약 테이블.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F3 ALTDATA -->
+  <section class="screen" id="screen-altdata">
+    <div class="grid2">
+      <div class="panel">
+        <div class="panel-head">CRUDE STORAGE MONITOR — 원유 저장탱크 위성분석</div>
+        <div class="panel-body">
+          <div class="controls">
+            <button class="cmd" id="btn-tanks-sample">샘플 위성사진 분석 &lt;GO&gt;</button>
+            <label class="filelabel">[ 위성 이미지 업로드 ]<input type="file" id="tanks-file" accept=".png,.jpg,.jpeg"></label>
+          </div>
+          <div class="spinner" id="tanks-spin">DETECTING TANKS ▮▮▮</div>
+          <div class="err" id="tanks-err"></div>
+          <img class="result-img" id="tanks-img" alt="">
+          <div id="tanks-out"><div class="hint">HoughCircles로 탱크 감지 → floating-roof 그림자 비율 → 저장량 추정 → EIA 재고 교차검증용 시그널.</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">TRAFFIC / SHIPMENT PROXY — 주차장·야드 차량 카운팅</div>
+        <div class="panel-body">
+          <div class="controls">
+            <button class="cmd" id="btn-veh-sample">샘플 주차장 분석 &lt;GO&gt;</button>
+            <label class="filelabel">[ 항공 이미지 업로드 ]<input type="file" id="veh-file" accept=".png,.jpg,.jpeg"></label>
+          </div>
+          <div class="spinner" id="veh-spin">COUNTING VEHICLES ▮▮▮</div>
+          <div class="err" id="veh-err"></div>
+          <img class="result-img" id="veh-img" alt="">
+          <div id="veh-out"><div class="hint">블롭 감지로 차량 카운팅 → 리테일 매장 트래픽 / 완성차 출하량 추정 프록시.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F4 DD -->
+  <section class="screen" id="screen-dd">
+    <div class="panel">
+      <div class="panel-head">DUE DILIGENCE DOC CHECK — 기울기보정 · 서명 · 도장 · 체크박스 · 중복</div>
+      <div class="panel-body">
+        <div class="controls">
+          <button class="cmd" id="btn-dd-signed">샘플: 서명·도장 계약서 &lt;GO&gt;</button>
+          <button class="cmd secondary" id="btn-dd-unsigned">샘플: 미서명 계약서 (누락 케이스)</button>
+          <label class="filelabel">[ 스캔 문서 업로드 ]<input type="file" id="dd-file" accept=".png,.jpg,.jpeg,.pdf"></label>
+        </div>
+        <div class="spinner" id="dd-spin">SCANNING DOCUMENT ▮▮▮</div>
+        <div class="err" id="dd-err"></div>
+        <div class="grid2">
+          <div class="panel"><div class="panel-head">ANNOTATED SCAN</div>
+            <div class="panel-body"><img class="result-img" id="dd-img" alt=""></div></div>
+          <div class="panel"><div class="panel-head">VDR CHECKLIST</div>
+            <div class="panel-body" id="dd-out"><div class="hint">서명(마젠타) / 도장(빨강) / 체크박스(초록=체크, 주황=미체크) 감지. 기울기는 자동 보정 후 분석.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F5 DECK -->
+  <section class="screen" id="screen-deck">
+    <div class="panel">
+      <div class="panel-head">PITCHBOOK / CIM QC — 해상도 · 요소감지 · 중복 슬라이드</div>
+      <div class="panel-body">
+        <div class="controls">
+          <button class="cmd" id="btn-deck-sample">번들 슬라이드 3장 검수 &lt;GO&gt;</button>
+          <label class="filelabel">[ 슬라이드 이미지 여러 장 업로드 ]
+            <input type="file" id="deck-files" accept=".png,.jpg,.jpeg" multiple></label>
+        </div>
+        <div class="spinner" id="deck-spin">AUDITING SLIDES ▮▮▮</div>
+        <div class="err" id="deck-err"></div>
+        <div id="deck-out"><div class="hint">각 슬라이드의 해상도/선명도 검사, 표·차트·로고 위치 감지, pHash 기반 중복본 탐지.</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div id="statusbar">
+  <span>SESSION: daria.j.kim</span>
+  <span id="st-api">API: …</span>
+  <span id="st-ocr">OCR: …</span>
+  <span id="st-cv">OpenCV: …</span>
+  <span>F1-F5 탭 전환 | 모든 처리는 로컬 서버에서 수행</span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

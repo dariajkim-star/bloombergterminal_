@@ -1,0 +1,32 @@
+{
+  "Alpha Semicon": {
+    "revenue": 14051,
+    "ebitda": 3668,
+    "capex": 2384,
+    "guidance": 14018
+  },
+  "Beta Chem": {
+    "revenue": 8628,
+    "ebitda": 1338,
+    "capex": 963,
+    "guidance": 8079
+  },
+  "Gamma Shipping": {
+    "revenue": 6419,
+    "ebitda": 2708,
+    "capex": 493,
+    "guidance": 6904
+  },
+  "Delta Retail": {
+    "revenue": 20844,
+    "ebitda": 1725,
+    "capex": 713,
+    "guidance": 22923
+  },
+  "Epsilon Energy": {
+    "revenue": 16671,
+    "ebitda": 5165,
+    "capex": 3734,
+    "guidance": 16934
+  }
+}

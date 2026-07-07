@@ -1,0 +1,13 @@
+# IBD Research Automation Lab — Python 3.12
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+opencv-python-headless>=4.10
+numpy>=1.26
+pandas>=2.2
+PyMuPDF>=1.24
+Pillow>=10.0
+pytesseract>=0.3.10
+# 시스템 요구사항 (pip 외):
+#   Tesseract OCR 엔진 — Windows: winget install UB-Mannheim.TesseractOCR
+#   (미설치 시 OCR 없이 영역 감지 기능만 동작)
