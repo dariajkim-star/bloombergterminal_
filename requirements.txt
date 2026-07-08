@@ -8,6 +8,8 @@ pandas>=2.2
 PyMuPDF>=1.24
 Pillow>=10.0
 pytesseract>=0.3.10
+yfinance>=0.2.50
+requests>=2.31
 # 시스템 요구사항 (pip 외):
 #   Tesseract OCR 엔진 — Windows: winget install UB-Mannheim.TesseractOCR
 #   (미설치 시 OCR 없이 영역 감지 기능만 동작)

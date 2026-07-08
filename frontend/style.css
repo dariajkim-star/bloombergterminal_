@@ -187,6 +187,38 @@ ul.issues li::before { content: "! "; color: var(--red); font-weight: 700; }
 .spinner.on { display: block; }
 .err { color: var(--red); font-size: 12px; padding: 6px 0; }
 
+/* ── 시장데이터 확장 ── */
+button.cmd.newscat.active { color: var(--amber); border-color: var(--amber); background: #1a1200; }
+.chartbox { position: relative; height: 320px; }
+canvas.spark { width: 90px; height: 26px; display: block; }
+tr.clickable { cursor: pointer; }
+
+.newsitem {
+  display: flex; gap: 12px; align-items: baseline;
+  padding: 6px 2px; border-bottom: 1px solid #1a1a1a; font-size: 12.5px;
+}
+.newsitem .age {
+  color: var(--amber); min-width: 58px; text-align: right; font-size: 11px;
+}
+.newsitem .age.hot { color: var(--red); font-weight: 700; }
+.newsitem a { color: var(--white); text-decoration: none; }
+.newsitem a:hover { color: var(--amber); }
+.newsitem .src { color: var(--dim); font-size: 11px; white-space: nowrap; }
+
+.statgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+.stat { background: var(--panel2); border: 1px solid var(--border); padding: 8px 12px; }
+.stat .sk { color: var(--dim); font-size: 11px; letter-spacing: 1px; }
+.stat .sv { font-size: 17px; margin-top: 2px; }
+.stat .sv.pos { color: var(--green); }
+.stat .sv.neg { color: var(--red); }
+
+code.xl {
+  display: block; background: #111; border: 1px solid var(--border);
+  color: var(--green); padding: 6px 10px; margin: 4px 0; font-size: 12px;
+  overflow-x: auto; white-space: pre;
+}
+.tablewrap { overflow-x: auto; }
+
 /* ── 하단 상태바 ── */
 #statusbar {
   background: var(--panel);

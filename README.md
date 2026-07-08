@@ -1,11 +1,13 @@
 # IBD Research Automation Lab
 
-OpenCV 기반 IB(투자은행) 리서치 자동화 웹 애플리케이션.
-블룸버그 터미널 스타일 UI에서 4개 리서치 자동화 모듈을 제공하는 프로토타입입니다.
+OpenCV 기반 IB(투자은행) 리서치 자동화 + 시장 데이터 터미널 웹 애플리케이션.
+블룸버그 터미널 스타일 UI에서 리서치 자동화 5개 모듈 + 시장 데이터 6개 모듈을 제공하는 프로토타입입니다.
 
 ![stack](https://img.shields.io/badge/FastAPI-OpenCV%205.0-orange) ![python](https://img.shields.io/badge/Python-3.12-blue)
 
 ## 기능
+
+### 리서치 자동화 (OpenCV)
 
 | 키 | 모듈 | 설명 |
 |----|------|------|
@@ -14,6 +16,19 @@ OpenCV 기반 IB(투자은행) 리서치 자동화 웹 애플리케이션.
 | F3 | **ALT-DATA** — 대체데이터 분석 | 위성사진에서 원유 저장탱크 감지(HoughCircles) + floating-roof 그림자 비율로 저장량 추정 → 유가 방향성 시그널. 주차장/야드 차량 카운팅으로 리테일 매출·출하량 프록시 |
 | F4 | **DILIGENCE** — DD 문서 검증 | 스캔 계약서 기울기 자동 보정, 품질 지표, 서명·도장·체크박스 감지, pHash 중복 스캔본 탐지, VDR 체크리스트 생성 |
 | F5 | **DECK QC** — 피치북/CIM 검수 | 슬라이드 해상도·선명도 검사, 표/차트/로고 위치 감지, 중복 슬라이드 탐지 |
+
+### 시장 데이터 터미널 (무료 소스)
+
+| 키 | 모듈 | 설명 | 데이터 소스 |
+|----|------|------|------------|
+| F6 | **MKT** — 시장 모니터 | 주식·지수·선물·환율·원자재·금리·크립토 워치리스트, 전일대비/거래량 급증 감지/스파크라인, 심볼 클릭 시 차트, 60초 자동갱신, 상단 라이브 티커바 | Yahoo Finance (지연) |
+| F7 | **NEWS** — 뉴스 와이어 | 매크로/한국시장/유가/M&A/지정학/크레딧 카테고리 헤드라인 피드 + 자유 검색, 1시간 내 속보 강조 | Google News RSS |
+| F8 | **EQTY** — 기업분석 | 재무제표(매출/영업이익/순이익/EBITDA + YoY·마진), PER/PBR/EV·EBITDA 멀티플, 1년 주가차트, 애널리스트 컨센서스(목표가·투자의견), 주주구성, 경쟁사 comps 비교 | Yahoo Finance |
+| F9 | **BOND** — 금리/채권 | 미 국채 수익률 곡선(현재/1M/1Y 비교), 2s10s 스프레드·커브 형태 판정, IG/BBB/HY 신용 스프레드 시계열(CDS 대용), 회사채 발행금리 간이 추정기, 한국 10Y | FRED 공개 CSV |
+| F10 | **DEAL** — 딜 데이터 | M&A precedent transactions(EV/EBITDA 멀티플 통계·섹터 필터), IPO 트래커, DCM 발행 내역, 자문사 리그테이블 | 샘플 데이터셋* |
+| — | **XLS** — 엑셀 연동 | 블룸버그 스타일 BDP/BDH/BDS/BQL 터미널 콘솔 + 엑셀 `WEBSERVICE()` 연동 가이드 (애드인 불필요), CSV 내보내기 | Yahoo Finance |
+
+\* 무료 공개 딜 API가 없어(Bloomberg/CapIQ/PitchBook 모두 유료) 교육용 가상 데이터로 구성. UI에 SAMPLE DATA 표기.
 
 ## 빠른 시작
 
@@ -48,14 +63,49 @@ ibd-research-lab/
 │       ├── altdata.py          # F3: 탱크 저장량·차량 카운팅
 │       ├── dd_docs.py          # F4: 기울기보정·서명·도장·체크박스·pHash
 │       ├── deck_audit.py       # F5: 슬라이드 검수·중복 감지
-│       └── ocr_utils.py        # Tesseract 래퍼 (미설치 시 graceful degradation)
-├── frontend/                   # 블룸버그 터미널 스타일 SPA (vanilla JS)
-├── samples/generate_samples.py # 합성 데모 데이터 생성기
+│       ├── ocr_utils.py        # Tesseract 래퍼 (미설치 시 graceful degradation)
+│       ├── market.py           # F6: 시세·시계열·BDP 필드맵 (yfinance + TTL캐시)
+│       ├── news.py             # F7: Google News RSS 헤드라인
+│       ├── company.py          # F8: 프로필·재무·컨센서스·comps
+│       ├── bonds.py            # F9: FRED 국채커브·신용스프레드·발행금리 추정
+│       ├── deals.py            # F10: M&A/IPO/DCM·리그테이블 (샘플)
+│       └── excel_link.py       # XLS: BDP/BDH/BDS/BQL 미니 파서
+├── frontend/                   # 블룸버그 터미널 스타일 SPA (vanilla JS + Chart.js)
+│   ├── app.js                  # F1~F5 로직
+│   └── app_market.js           # F6~XLS 로직
+├── samples/
+│   ├── generate_samples.py     # 합성 데모 데이터 생성기 (F1~F5)
+│   └── deals.json              # 딜 샘플 데이터셋 (F10)
 ├── docs/API_SPEC.md            # REST API 명세
 ├── docs/ARCHITECTURE.md        # 처리 파이프라인 설명
 ├── DEPLOYMENT.md               # 배포 가이드
 └── requirements.txt
 ```
+
+## 엑셀 연동 (블룸버그 애드인 대응)
+
+서버가 실행 중이면 엑셀에서 애드인 없이 바로 사용:
+
+```
+=NUMBERVALUE(WEBSERVICE("http://localhost:8600/api/excel/bdp?ticker=005930.KS&field=PX_LAST&format=text"))
+```
+
+| 블룸버그 | 이 프로젝트 | 용도 |
+|---|---|---|
+| `BDP` | `GET /api/excel/bdp` | 현재/단일 값 (PX_LAST, PE_RATIO 등 20개 필드) |
+| `BDH` | `GET /api/excel/bdh` | 과거 시계열 (JSON/CSV — 파워쿼리 연동) |
+| `BDS` | `GET /api/excel/bds` | 멀티행 (재무제표, 기관보유, 배당이력) |
+| `BQL` | `POST /api/excel/bql` | `get(px_last, pe_ratio) for('AAPL','005930.KS')` 벌크 조회 |
+
+웹 UI의 XLS 탭에서 터미널 콘솔로 4개 함수를 직접 테스트하고 CSV로 내보낼 수 있습니다.
+
+## 데이터 소스와 한계
+
+- **Yahoo Finance (yfinance)**: 무료·키 불필요. 시세는 15~20분 지연 — 진짜 실시간 트레이딩용이 아닌 리서치/모니터링 용도. 한국 종목 일부 필드(PER 등) 결측 있음
+- **FRED CSV**: 미 국채 CMT 금리·ICE BofA OAS. 키 불필요, 1영업일 지연
+- **Google News RSS**: 헤드라인 무료 피드. 초단타 속보(블룸버그 <GO> 속도)는 아님
+- **딜 데이터**: 샘플 — 실무에서는 Bloomberg/Refinitiv/CapIQ 등 유료 단말 필요
+- 서버 재시작 시 캐시 초기화 (시세 60초 / 프로필 10분 / FRED 1시간 TTL)
 
 ## 핵심 OpenCV 기법
 

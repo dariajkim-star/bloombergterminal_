@@ -1,0 +1,32 @@
+{
+  "_note": "샘플 데이터셋 — 무료 공개 딜 API가 없어 교육/데모용으로 구성한 가상 데이터. 실제 딜 정보가 아님.",
+  "ma": [
+    {"announced": "2026-06-18", "target": "한빛머티리얼즈", "acquirer": "글로벌케미칼홀딩스", "sector": "Chemicals", "country": "KR", "ev_usd_m": 2400, "ev_ebitda": 9.8, "stake_pct": 100, "payment": "Cash", "status": "Pending", "advisors_buy": ["Goldman Sachs"], "advisors_sell": ["Morgan Stanley", "삼일PwC"]},
+    {"announced": "2026-05-30", "target": "NexCloud", "acquirer": "Apex Capital", "sector": "Technology", "country": "US", "ev_usd_m": 8700, "ev_ebitda": 18.2, "stake_pct": 100, "payment": "Cash+Stock", "status": "Completed", "advisors_buy": ["JP Morgan"], "advisors_sell": ["Goldman Sachs", "Evercore"]},
+    {"announced": "2026-05-12", "target": "동성해운", "acquirer": "퍼시픽로지스틱스", "sector": "Shipping", "country": "KR", "ev_usd_m": 1350, "ev_ebitda": 6.1, "stake_pct": 63, "payment": "Cash", "status": "Completed", "advisors_buy": ["삼정KPMG"], "advisors_sell": ["NH투자증권"]},
+    {"announced": "2026-04-22", "target": "MediGen Bio", "acquirer": "Helios Pharma", "sector": "Healthcare", "country": "US", "ev_usd_m": 5200, "ev_ebitda": 22.5, "stake_pct": 100, "payment": "Cash", "status": "Completed", "advisors_buy": ["Morgan Stanley"], "advisors_sell": ["Centerview", "JP Morgan"]},
+    {"announced": "2026-04-03", "target": "그린에너지솔루션", "acquirer": "KIP 컨소시엄", "sector": "Energy", "country": "KR", "ev_usd_m": 3100, "ev_ebitda": 11.4, "stake_pct": 80, "payment": "Cash", "status": "Pending", "advisors_buy": ["Goldman Sachs", "KB증권"], "advisors_sell": ["Morgan Stanley"]},
+    {"announced": "2026-03-15", "target": "Stellar Foods", "acquirer": "Continental Brands", "sector": "Consumer", "country": "EU", "ev_usd_m": 4600, "ev_ebitda": 12.7, "stake_pct": 100, "payment": "Stock", "status": "Completed", "advisors_buy": ["UBS"], "advisors_sell": ["JP Morgan"]},
+    {"announced": "2026-02-27", "target": "코어반도체장비", "acquirer": "Titan Semicon", "sector": "Technology", "country": "KR", "ev_usd_m": 6800, "ev_ebitda": 15.9, "stake_pct": 100, "payment": "Cash", "status": "Completed", "advisors_buy": ["Goldman Sachs"], "advisors_sell": ["Citi", "미래에셋증권"]},
+    {"announced": "2026-02-08", "target": "Aurora Logistics", "acquirer": "Blackrock Infra Fund", "sector": "Shipping", "country": "US", "ev_usd_m": 2900, "ev_ebitda": 8.3, "stake_pct": 100, "payment": "Cash", "status": "Completed", "advisors_buy": ["Evercore"], "advisors_sell": ["Goldman Sachs"]},
+    {"announced": "2026-01-20", "target": "한성디스플레이", "acquirer": "OrionTech Partners", "sector": "Technology", "country": "KR", "ev_usd_m": 1900, "ev_ebitda": 7.2, "stake_pct": 55, "payment": "Cash", "status": "Withdrawn", "advisors_buy": ["Citi"], "advisors_sell": ["Morgan Stanley"]},
+    {"announced": "2025-12-11", "target": "Polar Chemicals", "acquirer": "한빛머티리얼즈", "sector": "Chemicals", "country": "EU", "ev_usd_m": 950, "ev_ebitda": 5.8, "stake_pct": 100, "payment": "Cash", "status": "Completed", "advisors_buy": ["NH투자증권"], "advisors_sell": ["UBS"]},
+    {"announced": "2025-11-28", "target": "SkyNet Telecom", "acquirer": "Meridian Capital", "sector": "Telecom", "country": "US", "ev_usd_m": 12500, "ev_ebitda": 9.1, "stake_pct": 100, "payment": "Cash+Debt", "status": "Completed", "advisors_buy": ["JP Morgan", "Goldman Sachs"], "advisors_sell": ["Morgan Stanley", "Lazard"]},
+    {"announced": "2025-10-19", "target": "대한정밀기계", "acquirer": "IMM PE", "sector": "Industrials", "country": "KR", "ev_usd_m": 780, "ev_ebitda": 6.9, "stake_pct": 70, "payment": "Cash", "status": "Completed", "advisors_buy": ["삼일PwC"], "advisors_sell": ["KB증권"]}
+  ],
+  "ipo": [
+    {"listed": "2026-06-25", "company": "퀀텀바이오로직스", "exchange": "KOSDAQ", "sector": "Healthcare", "offer_price": 28000, "currency": "KRW", "deal_size_usd_m": 320, "first_day_return_pct": 74.2, "current_vs_offer_pct": 41.5, "bookrunners": ["미래에셋증권", "NH투자증권"]},
+    {"listed": "2026-06-10", "company": "Nova AI Systems", "exchange": "NASDAQ", "sector": "Technology", "offer_price": 42, "currency": "USD", "deal_size_usd_m": 2800, "first_day_return_pct": 32.8, "current_vs_offer_pct": 58.3, "bookrunners": ["Goldman Sachs", "Morgan Stanley", "JP Morgan"]},
+    {"listed": "2026-05-21", "company": "에코배터리소재", "exchange": "KOSPI", "sector": "Energy", "offer_price": 51000, "currency": "KRW", "deal_size_usd_m": 890, "first_day_return_pct": 12.4, "current_vs_offer_pct": -8.2, "bookrunners": ["KB증권", "삼성증권"]},
+    {"listed": "2026-04-17", "company": "Atlas Robotics", "exchange": "NYSE", "sector": "Industrials", "offer_price": 25, "currency": "USD", "deal_size_usd_m": 1500, "first_day_return_pct": -6.0, "current_vs_offer_pct": -14.7, "bookrunners": ["Citi", "UBS"]},
+    {"listed": "2026-03-05", "company": "핀테크원", "exchange": "KOSDAQ", "sector": "Financials", "offer_price": 19500, "currency": "KRW", "deal_size_usd_m": 210, "first_day_return_pct": 96.4, "current_vs_offer_pct": 63.1, "bookrunners": ["한국투자증권"]},
+    {"listed": "2026-01-29", "company": "Helio Solar", "exchange": "NASDAQ", "sector": "Energy", "offer_price": 18, "currency": "USD", "deal_size_usd_m": 950, "first_day_return_pct": 8.9, "current_vs_offer_pct": 22.6, "bookrunners": ["Morgan Stanley", "Bank of America"]}
+  ],
+  "dcm": [
+    {"priced": "2026-06-20", "issuer": "퍼시픽로지스틱스", "type": "회사채", "rating": "A-", "size_usd_m": 500, "tenor_yr": 5, "coupon_pct": 5.35, "spread_bp": 118, "bookrunners": ["NH투자증권", "KB증권"]},
+    {"priced": "2026-06-05", "issuer": "Titan Semicon", "type": "Senior Notes", "rating": "BBB+", "size_usd_m": 1500, "tenor_yr": 10, "coupon_pct": 5.85, "spread_bp": 136, "bookrunners": ["Goldman Sachs", "JP Morgan"]},
+    {"priced": "2026-05-14", "issuer": "Meridian Capital", "type": "인수금융 Term Loan B", "rating": "BB", "size_usd_m": 4200, "tenor_yr": 7, "coupon_pct": 8.25, "spread_bp": 390, "bookrunners": ["JP Morgan", "Citi"]},
+    {"priced": "2026-04-30", "issuer": "그린에너지솔루션", "type": "녹색채권", "rating": "AA-", "size_usd_m": 300, "tenor_yr": 3, "coupon_pct": 4.6, "spread_bp": 72, "bookrunners": ["KB증권"]},
+    {"priced": "2026-03-22", "issuer": "Continental Brands", "type": "회사채", "rating": "BBB", "size_usd_m": 2000, "tenor_yr": 7, "coupon_pct": 6.1, "spread_bp": 158, "bookrunners": ["UBS", "Morgan Stanley"]}
+  ]
+}

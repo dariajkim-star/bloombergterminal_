@@ -28,6 +28,12 @@
   <button data-screen="altdata"><span class="fkey">F3</span>ALT-DATA · 대체데이터</button>
   <button data-screen="dd"><span class="fkey">F4</span>DILIGENCE · DD 문서검증</button>
   <button data-screen="deck"><span class="fkey">F5</span>DECK QC · 피치북 검수</button>
+  <button data-screen="mkt"><span class="fkey">F6</span>MKT · 시장</button>
+  <button data-screen="news"><span class="fkey">F7</span>NEWS · 속보</button>
+  <button data-screen="eqty"><span class="fkey">F8</span>EQTY · 기업분석</button>
+  <button data-screen="bond"><span class="fkey">F9</span>BOND · 금리</button>
+  <button data-screen="deal"><span class="fkey">F10</span>DEAL · 딜</button>
+  <button data-screen="xls"><span class="fkey">XL</span>XLS · 엑셀연동</button>
 </div>
 
 <div id="main">
@@ -131,6 +137,181 @@
     </div>
   </section>
 
+  <!-- F6 MKT -->
+  <section class="screen" id="screen-mkt">
+    <div class="panel">
+      <div class="panel-head">LIVE MARKET MONITOR — 주식 · 지수 · 선물 · 환율 · 원자재 · 금리 · 크립토
+        <span class="hint" id="mkt-asof"></span></div>
+      <div class="panel-body">
+        <div class="controls">
+          <button class="cmd" id="btn-mkt-refresh">REFRESH &lt;GO&gt;</button>
+          <span class="chk"><input type="checkbox" id="mkt-auto" checked> 60초 자동갱신</span>
+          <input class="num" type="text" id="mkt-add" placeholder="심볼 추가" style="width:130px">
+          <button class="cmd secondary" id="btn-mkt-add">ADD</button>
+          <span class="hint">Yahoo Finance 지연 시세 · 한국종목: 005930.KS</span>
+        </div>
+        <div class="spinner" id="mkt-spin">LOADING QUOTES ▮▮▮</div>
+        <div class="err" id="mkt-err"></div>
+        <div id="mkt-out"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head" id="mkt-chart-title">PRICE CHART — 워치리스트 심볼 클릭</div>
+      <div class="panel-body"><div class="chartbox"><canvas id="mkt-chart"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- F7 NEWS -->
+  <section class="screen" id="screen-news">
+    <div class="panel">
+      <div class="panel-head">NEWS WIRE — 헤드라인 피드 (Google News)</div>
+      <div class="panel-body">
+        <div class="controls">
+          <button class="cmd secondary newscat active" data-cat="macro">매크로</button>
+          <button class="cmd secondary newscat" data-cat="korea">한국시장</button>
+          <button class="cmd secondary newscat" data-cat="oil">유가</button>
+          <button class="cmd secondary newscat" data-cat="ma">M&amp;A/IPO</button>
+          <button class="cmd secondary newscat" data-cat="geo">지정학</button>
+          <button class="cmd secondary newscat" data-cat="credit">크레딧</button>
+          <input class="num" type="text" id="news-q" placeholder="자유 검색" style="width:160px">
+          <button class="cmd" id="btn-news-search">SEARCH &lt;GO&gt;</button>
+        </div>
+        <div class="spinner" id="news-spin">FETCHING WIRE ▮▮▮</div>
+        <div class="err" id="news-err"></div>
+        <div id="news-out"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F8 EQTY -->
+  <section class="screen" id="screen-eqty">
+    <div class="panel">
+      <div class="panel-head">EQUITY RESEARCH — 재무 · 밸류에이션 · 컨센서스</div>
+      <div class="panel-body">
+        <div class="controls">
+          <input class="num" type="text" id="eqty-ticker" value="005930.KS" style="width:130px">
+          <button class="cmd" id="btn-eqty-go">LOAD &lt;GO&gt;</button>
+          <span class="hint">예: 005930.KS(삼성전자) · AAPL · TSM · 000660.KS(하이닉스)</span>
+        </div>
+        <div class="spinner" id="eqty-spin">LOADING FUNDAMENTALS ▮▮▮</div>
+        <div class="err" id="eqty-err"></div>
+        <div id="eqty-profile"></div>
+        <div class="grid2" style="margin-top:12px">
+          <div class="panel"><div class="panel-head" id="eqty-chart-title">PRICE — 1Y</div>
+            <div class="panel-body"><div class="chartbox"><canvas id="eqty-chart"></canvas></div></div></div>
+          <div class="panel"><div class="panel-head">FINANCIALS (연간)</div>
+            <div class="panel-body" id="eqty-fin"></div></div>
+        </div>
+        <div class="panel" style="margin-top:12px">
+          <div class="panel-head">PEER COMPS — 경쟁사 밸류에이션 비교</div>
+          <div class="panel-body">
+            <div class="controls">
+              <input class="num" type="text" id="comps-tickers" value="005930.KS,000660.KS,TSM,INTC" style="width:340px">
+              <button class="cmd" id="btn-comps-go">COMPS &lt;GO&gt;</button>
+            </div>
+            <div class="spinner" id="comps-spin">BUILDING COMPS ▮▮▮</div>
+            <div id="comps-out"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F9 BOND -->
+  <section class="screen" id="screen-bond">
+    <div class="grid2">
+      <div class="panel">
+        <div class="panel-head">US TREASURY YIELD CURVE <span id="bond-badge"></span></div>
+        <div class="panel-body">
+          <div class="spinner on" id="bond-spin">LOADING CURVE ▮▮▮</div>
+          <div class="err" id="bond-err"></div>
+          <div class="chartbox"><canvas id="curve-chart"></canvas></div>
+          <div id="curve-out"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">CREDIT SPREADS — IG / BBB / HY OAS (CDS 대용지표)</div>
+        <div class="panel-body">
+          <div class="spinner on" id="credit-spin">LOADING SPREADS ▮▮▮</div>
+          <div class="err" id="credit-err"></div>
+          <div class="chartbox"><canvas id="credit-chart"></canvas></div>
+          <div id="credit-out"></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">NEW ISSUE ESTIMATOR — 회사채 발행금리 간이 추정</div>
+      <div class="panel-body">
+        <div class="controls">
+          <select class="sel" id="iss-rating"><option>IG</option><option selected>BBB</option><option>HY</option></select>
+          <span class="chk">만기(년) <input class="num" type="number" id="iss-tenor" value="5" min="1" max="30"></span>
+          <button class="cmd" id="btn-iss-go">ESTIMATE &lt;GO&gt;</button>
+        </div>
+        <div id="iss-out"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F10 DEAL -->
+  <section class="screen" id="screen-deal">
+    <div class="panel">
+      <div class="panel-head">DEAL DATABASE <span class="badge review">SAMPLE DATA</span>
+        <span class="hint">무료 공개 딜 API 부재 — 교육용 가상 데이터 (실무: Bloomberg/CapIQ/PitchBook)</span></div>
+      <div class="panel-body">
+        <div class="grid2">
+          <div class="panel"><div class="panel-head">LEAGUE TABLE — M&amp;A ADVISORY</div>
+            <div class="panel-body" id="league-ma"></div></div>
+          <div class="panel"><div class="panel-head">LEAGUE TABLE — ECM/DCM 주관</div>
+            <div class="panel-body" id="league-und"></div></div>
+        </div>
+        <div class="panel" style="margin-top:12px">
+          <div class="panel-head">M&amp;A PRECEDENT TRANSACTIONS</div>
+          <div class="panel-body">
+            <div class="controls">
+              <select class="sel" id="deal-sector"><option value="">전체 섹터</option></select>
+              <span id="deal-stats" class="hint"></span>
+            </div>
+            <div id="deal-ma-out"></div>
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:12px">
+          <div class="panel"><div class="panel-head">RECENT IPO</div>
+            <div class="panel-body" id="deal-ipo-out"></div></div>
+          <div class="panel"><div class="panel-head">DCM / 인수금융 발행</div>
+            <div class="panel-body" id="deal-dcm-out"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- XLS -->
+  <section class="screen" id="screen-xls">
+    <div class="panel">
+      <div class="panel-head">TERMINAL CONSOLE — BDP / BDH / BDS / BQL</div>
+      <div class="panel-body">
+        <div class="controls" style="flex-wrap:nowrap">
+          <input class="num" type="text" id="xls-cmd" style="flex:1;width:auto"
+            value='BDP("AAPL US Equity","PX_LAST")'>
+          <button class="cmd" id="btn-xls-run">RUN &lt;GO&gt;</button>
+          <button class="cmd secondary" id="btn-xls-csv" style="display:none">CSV</button>
+        </div>
+        <div class="controls">
+          <button class="cmd secondary xls-ex">BDP("005930 KS Equity","PX_LAST")</button>
+          <button class="cmd secondary xls-ex">BDH("CL=F","PX_LAST","2026-01-01","2026-07-01")</button>
+          <button class="cmd secondary xls-ex">BDS("AAPL","FINANCIALS_ANNUAL")</button>
+          <button class="cmd secondary xls-ex">BQL: get(px_last, pe_ratio, ev_to_ebitda) for('AAPL','MSFT','005930.KS')</button>
+        </div>
+        <div class="spinner" id="xls-spin">QUERYING ▮▮▮</div>
+        <div class="err" id="xls-err"></div>
+        <div id="xls-out"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">EXCEL 연동 가이드 — 애드인 없이 WEBSERVICE()로 사용</div>
+      <div class="panel-body" id="xls-guide"></div>
+    </div>
+  </section>
+
   <!-- F5 DECK -->
   <section class="screen" id="screen-deck">
     <div class="panel">
@@ -158,6 +339,8 @@
   <span>F1-F5 탭 전환 | 모든 처리는 로컬 서버에서 수행</span>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script src="app.js"></script>
+<script src="app_market.js"></script>
 </body>
 </html>

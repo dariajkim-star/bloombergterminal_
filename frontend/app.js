@@ -15,7 +15,8 @@ function activate(screen) {
     s.classList.toggle("active", s.id === "screen-" + screen));
 }
 tabs.forEach((b) => b.addEventListener("click", () => activate(b.dataset.screen)));
-const FKEYS = { F1: "extract", F2: "pipeline", F3: "altdata", F4: "dd", F5: "deck" };
+const FKEYS = { F1: "extract", F2: "pipeline", F3: "altdata", F4: "dd", F5: "deck",
+                F6: "mkt", F7: "news", F8: "eqty", F9: "bond", F10: "deal" };
 document.addEventListener("keydown", (e) => {
   if (FKEYS[e.key]) { e.preventDefault(); activate(FKEYS[e.key]); }
 });

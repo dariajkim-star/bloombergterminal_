@@ -183,10 +183,137 @@ PDF 또는 이미지에서 표 감지 + 셀 분리 + OCR.
 
 ---
 
+## F6 — 실시간 시장 데이터
+
+### `GET /api/market/quotes`
+워치리스트 배치 시세 (60초 캐시).
+
+| 파라미터 | 타입 | 필수 | 설명 |
+|---|---|---|---|
+| `symbols` | str | X | 쉼표 구분 심볼. 미지정 시 기본 12종 (삼성전자·KOSPI·S&P·선물·환율·WTI·금·美금리·BTC 등) |
+
+**응답**
+```json
+{
+  "quotes": [{
+    "symbol": "005930.KS", "label": "삼성전자", "class": "EQUITY",
+    "last": 296000.0, "prev_close": 318000.0,
+    "chg": -22000.0, "chg_pct": -6.92,
+    "volume": 33812345, "vol_surge": 2.4,
+    "spark": [310000, ...], "asof": "2026-07-06"
+  }],
+  "delayed": true, "source": "Yahoo Finance (지연 시세)"
+}
+```
+`vol_surge`: 최근 거래량 ÷ 직전 5일 평균 (≥2면 거래량 급증).
+
+### `GET /api/market/history`
+| 파라미터 | 기본 | 설명 |
+|---|---|---|
+| `symbol` | 필수 | 심볼 |
+| `period` | 1y | 1d/5d/1mo/6mo/1y/5y/max |
+| `interval` | 1d | 1m/5m/1h/1d/1wk |
+
+**응답**: `{ "symbol", "n", "series": [{ "date","open","high","low","close","volume" }] }`
+
+---
+
+## F7 — 뉴스 속보
+
+### `GET /api/news/headlines`
+| 파라미터 | 설명 |
+|---|---|
+| `category` | macro / korea / oil / ma / geo / credit (기본 macro) |
+| `q` | 자유 검색어 (지정 시 category 무시) |
+| `limit` | 기본 30 |
+
+**응답**: `{ "query", "n", "items": [{ "title","source","link","published","age_min" }] }` — `age_min` 오름차순.
+
+---
+
+## F8 — 기업 분석
+
+### `GET /api/company/profile?ticker=`
+개요·밸류에이션·컨센서스·주주구성. 404: 심볼 오류.
+```json
+{
+  "name": "Samsung Electronics Co., Ltd.", "sector": "Technology",
+  "price": 296000.0, "market_cap": 1943700000000000, "currency": "KRW",
+  "valuation": { "per_trailing": null, "per_forward": 4.1, "pbr": 2.1, "ev_ebitda": 14.2, "beta": 1.1 },
+  "range_52w": { "high": 340000, "low": 170000 },
+  "consensus": { "target_mean": 470289.7, "upside_pct": 58.9, "rec_label": "Buy", "n_analysts": 28 },
+  "ownership": { "insiders_pct": 20.1, "institutions_pct": 35.4 }
+}
+```
+
+### `GET /api/company/financials?ticker=`
+연간(최대 5기)/분기 손익: 매출·영업이익·순이익·EBITDA + `revenue_yoy_pct`, `op_margin_pct`.
+
+### `GET /api/company/chart?ticker=&period=1y`
+일봉 시계열 (history와 동일 스키마).
+
+### `GET /api/company/comps?tickers=A,B,C`
+경쟁사 밸류에이션 비교. **응답**: `{ "table": [{ticker, NAME, PX_LAST, PE_RATIO, EV_TO_EBITDA, ...}], "stats": { "PE_RATIO": {"mean","median"}, ... } }`
+
+---
+
+## F9 — 채권·금리
+
+### `GET /api/bonds/yield_curve`
+미 국채 커브 3개 스냅샷 + 커브 판정.
+```json
+{
+  "curves": { "latest": { "date": "2026-07-02", "points": [{"maturity_yr": 2, "yield_pct": 4.14}, ...] },
+              "1m_ago": {...}, "1y_ago": {...} },
+  "spread_2s10s_bp": 35.0, "curve_shape": "정상 (우상향)",
+  "kr_10y": { "date": "2026-05-01", "yield_pct": 4.08 }
+}
+```
+
+### `GET /api/bonds/credit_spreads?days=365`
+IG/BBB/HY OAS 요약 + 주간 시계열. **응답**: `{ "summary": [{"name":"BBB_OAS","oas_bp":94,"chg_1m_bp":1.0}], "series": {...} }`
+
+### `GET /api/bonds/issuance_estimate?rating=BBB&maturity_yr=5`
+발행금리 간이 추정: 국채 커브 선형보간 + 등급 OAS. **응답**: `{ "treasury_base_pct": 4.23, "credit_spread_pct": 0.94, "est_coupon_pct": 5.17 }`
+
+---
+
+## F10 — 딜 데이터 (샘플)
+
+모든 응답에 `"sample_data": true` 포함 — 교육용 가상 데이터.
+
+| 엔드포인트 | 응답 요약 |
+|---|---|
+| `GET /api/deals/ma?sector=&country=` | M&A 목록 + `ev_ebitda_stats`(mean/median/min/max) + `sectors` 목록 |
+| `GET /api/deals/ipo` | IPO 목록 + 평균 첫날 수익률 |
+| `GET /api/deals/dcm` | 회사채/인수금융 발행 내역 |
+| `GET /api/deals/league` | `ma_advisory`(full credit) / `underwriting`(균등배분) 리그테이블 |
+
+---
+
+## XLS — 엑셀 연동 (BDP/BDH/BDS/BQL)
+
+### `GET /api/excel/bdp?ticker=&field=PX_LAST&format=json|text`
+단일 값. `format=text`는 엑셀 `WEBSERVICE()`용 플레인 텍스트.
+지원 필드(20): `PX_LAST PX_VOLUME CUR_MKT_CAP PE_RATIO PE_RATIO_FWD PX_TO_BOOK_RATIO EV_TO_EBITDA DVD_YLD BETA PX_HIGH_52WK PX_LOW_52WK TARGET_PRICE REC_CONSENSUS NAME SECTOR INDUSTRY TOT_REVENUE EBITDA TOT_DEBT FCF`
+
+### `GET /api/excel/bdh?ticker=&field=PX_LAST&start=&end=&period=1y&interval=1d&format=json|csv`
+시계열. `format=csv`는 파워쿼리 "웹에서 가져오기" 연동용.
+
+### `GET /api/excel/bds?ticker=&item=`
+멀티행. `item`: `FINANCIALS_ANNUAL` / `FINANCIALS_QUARTERLY` / `TOP_HOLDERS` / `DIVIDENDS`
+
+### `POST /api/excel/bql`
+Body: `{ "query": "get(px_last, pe_ratio) for('AAPL','005930.KS')" }`
+**응답**: `{ "fields", "tickers", "table": [{ticker, PX_LAST, PE_RATIO}] }`
+
+---
+
 ## 오류
 
 | 코드 | 의미 |
 |---|---|
-| 400 | 이미지 디코딩 실패 (지원 형식: PDF/PNG/JPG) |
-| 404 | 샘플 파일 없음 |
+| 400 | 이미지 디코딩 실패 / 미지원 필드·item / BQL 문법 오류 |
+| 404 | 샘플 파일 없음 / 티커 조회 실패 |
 | 500 | 번들 샘플 미생성 (`python samples/generate_samples.py` 실행 필요) 또는 내부 오류 |
+| 502 | 외부 데이터 소스(Yahoo/FRED/Google News) 조회 실패 |
