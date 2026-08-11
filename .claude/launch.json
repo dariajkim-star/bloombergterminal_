@@ -2,9 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "ibd-research-lab",
+      "name": "ibd-lab",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "uvicorn", "backend.main:app", "--port", "8600"],
+      "runtimeArgs": ["C:/Users/user/Desktop/bloomberg_terminal/run_server.py"],
       "port": 8600
     }
   ]

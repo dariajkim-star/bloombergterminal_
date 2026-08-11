@@ -30,6 +30,17 @@ OpenCV 기반 IB(투자은행) 리서치 자동화 + 시장 데이터 터미널 
 
 \* 무료 공개 딜 API가 없어(Bloomberg/CapIQ/PitchBook 모두 유료) 교육용 가상 데이터로 구성. UI에 SAMPLE DATA 표기.
 
+## 스크린샷
+
+| 화면 | 설명 |
+|------|------|
+| ![F1 표 추출](docs/screenshots/shot_f1_extract.png) | **F1 EXTRACT** — 샘플 IR 표 검출(주황 박스)·셀 격자·OCR 추출 결과 |
+| ![F3 대체데이터](docs/screenshots/shot_f3_altdata.png) | **F3 ALT-DATA** — 위성사진 원유 탱크 6기 감지, floating-roof 그림자 비율로 저장률 추정 |
+| ![F6 시장](docs/screenshots/shot_f6_market.png) | **F6 MKT** — 라이브 워치리스트(주식·지수·환율·원자재·금리·크립토), 거래량 급증 감지·10D 스파크라인 |
+| ![F8 기업분석](docs/screenshots/shot_f8_equity.png) | **F8 EQTY** — 삼성전자 재무 스탯·1Y 주가·연간 재무 테이블·애널리스트 컨센서스 |
+| ![F9 금리](docs/screenshots/shot_f9_bond.png) | **F9 BOND** — 미 국채 수익률 곡선·2s10s 스프레드·신용 스프레드 |
+| ![F10 딜](docs/screenshots/shot_f10_deal.png) | **F10 DEAL** — M&A precedent transactions (SAMPLE DATA) |
+
 ## 빠른 시작
 
 ```bash
