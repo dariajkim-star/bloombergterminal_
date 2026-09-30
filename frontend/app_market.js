@@ -4,6 +4,13 @@ const PAL = ["#e65100", "#0288d1", "#d81b60"];
 const INK = "#8a8a8a", GRID = "#222222";
 const charts = {};
 
+// 외부 텍스트(RSS 뉴스 제목, Yahoo 회사 정보)를 innerHTML에 넣기 전 이스케이프.
+// 백엔드 XML 파서가 &lt;를 <로 풀어서 넘기므로 여기서 막지 않으면 제목 속 HTML이 실행된다.
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// 링크는 http/https만 허용 (javascript: 등 차단)
+const safeUrl = (u) => (/^https?:\/\//i.test(String(u ?? "").trim()) ? String(u).trim() : "#");
+
 function lineChart(canvasId, labels, datasets, opts = {}) {
   if (charts[canvasId]) charts[canvasId].destroy();
   const ctx = $(canvasId).getContext("2d");
@@ -145,7 +152,7 @@ async function loadNews(cat, q) {
   const url = q ? `/api/news/headlines?q=${encodeURIComponent(q)}`
                 : `/api/news/headlines?category=${cat}`;
   const r = await getJSON(url, "news-spin", "news-err");
-  let html = `<p class="hint">"${r.query}" — ${r.n}건 · ${r.source}</p>`;
+  let html = `<p class="hint">"${esc(r.query)}" — ${esc(r.n)}건 · ${esc(r.source)}</p>`;
   for (const it of r.items) {
     const age = it.age_min === null ? "—"
       : it.age_min < 60 ? `${it.age_min}분 전`
@@ -153,8 +160,8 @@ async function loadNews(cat, q) {
       : `${Math.floor(it.age_min / 1440)}일 전`;
     const hot = it.age_min !== null && it.age_min < 60 ? " hot" : "";
     html += `<div class="newsitem"><span class="age${hot}">${age}</span>
-      <a href="${it.link}" target="_blank" rel="noopener">${it.title}</a>
-      <span class="src">${it.source}</span></div>`;
+      <a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener">${esc(it.title)}</a>
+      <span class="src">${esc(it.source)}</span></div>`;
   }
   $("news-out").innerHTML = html;
 }
@@ -187,8 +194,8 @@ async function loadEquity() {
   const v = p.valuation, c = p.consensus;
   const upCls = (c.upside_pct || 0) >= 0 ? "pos" : "neg";
   $("eqty-profile").innerHTML = `
-    <p style="color:var(--amber);font-size:15px">${p.name}
-      <span class="hint">${p.sector || ""} · ${p.industry || ""}</span></p>
+    <p style="color:var(--amber);font-size:15px">${esc(p.name)}
+      <span class="hint">${esc(p.sector)} · ${esc(p.industry)}</span></p>
     <div class="statgrid">
       <div class="stat"><div class="sk">PRICE</div><div class="sv">${fmt(p.price)} ${p.currency || ""}</div></div>
       <div class="stat"><div class="sk">MKT CAP</div><div class="sv">${money(p.market_cap, p.currency)}</div></div>
@@ -198,11 +205,11 @@ async function loadEquity() {
       <div class="stat"><div class="sk">BETA</div><div class="sv">${fmt(v.beta)}</div></div>
       <div class="stat"><div class="sk">TARGET (컨센서스)</div><div class="sv">${fmt(c.target_mean)}</div></div>
       <div class="stat"><div class="sk">UPSIDE</div><div class="sv ${upCls}">${c.upside_pct === null ? "—" : (c.upside_pct > 0 ? "+" : "") + c.upside_pct + "%"}</div></div>
-      <div class="stat"><div class="sk">RECOMMENDATION</div><div class="sv">${c.rec_label || "—"} <span class="hint">(${fmt(c.rec_mean)} · ${c.n_analysts || 0}명)</span></div></div>
+      <div class="stat"><div class="sk">RECOMMENDATION</div><div class="sv">${esc(c.rec_label || "—")} <span class="hint">(${fmt(c.rec_mean)} · ${c.n_analysts || 0}명)</span></div></div>
       <div class="stat"><div class="sk">52W RANGE</div><div class="sv" style="font-size:13px">${fmt(p.range_52w.low)} ~ ${fmt(p.range_52w.high)}</div></div>
       <div class="stat"><div class="sk">내부자/기관 지분</div><div class="sv" style="font-size:13px">${fmt(p.ownership.insiders_pct)}% / ${fmt(p.ownership.institutions_pct)}%</div></div>
     </div>
-    <p class="hint">${p.summary}</p>`;
+    <p class="hint">${esc(p.summary)}</p>`;
 
   $("eqty-chart-title").textContent = `PRICE — ${ticker} · 1Y`;
   getJSON(`/api/company/chart?ticker=${encodeURIComponent(ticker)}`, null, "eqty-err")
@@ -381,9 +388,9 @@ function normTicker(raw) {
 function renderXlsTable(rows) {
   if (!rows || !rows.length) return '<p class="hint">결과 없음</p>';
   const cols = Object.keys(rows[0]);
-  let html = `<div class="tablewrap"><table class="data"><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr>`;
+  let html = `<div class="tablewrap"><table class="data"><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>`;
   for (const r of rows) {
-    html += `<tr>${cols.map((c) => `<td class="num">${fmt(r[c])}</td>`).join("")}</tr>`;
+    html += `<tr>${cols.map((c) => `<td class="num">${esc(fmt(r[c]))}</td>`).join("")}</tr>`;
   }
   return html + "</table></div>";
 }
@@ -409,7 +416,7 @@ async function runXls() {
       if (!res.ok) throw new Error((await res.json()).detail);
       const r = await res.json();
       xlsRows = r.table;
-      $("xls-out").innerHTML = `<p class="hint">BQL: ${r.query}</p>` + renderXlsTable(r.table);
+      $("xls-out").innerHTML = `<p class="hint">BQL: ${esc(r.query)}</p>` + renderXlsTable(r.table);
       $("btn-xls-csv").style.display = "inline-block";
     } else {
       const args = [...cmd.matchAll(/"([^"]*)"|'([^']*)'/g)].map((m) => m[1] !== undefined ? m[1] : m[2]);
@@ -419,20 +426,20 @@ async function runXls() {
         const r = await getJSON(`/api/excel/bdp?ticker=${ticker}&field=${encodeURIComponent(args[1] || "PX_LAST")}`);
         xlsRows = [r];
         $("xls-out").innerHTML = `<div class="statgrid"><div class="stat">
-          <div class="sk">${r.ticker} · ${r.field}</div>
+          <div class="sk">${esc(r.ticker)} · ${esc(r.field)}</div>
           <div class="sv" style="color:var(--amber)">${fmt(r.value)}</div></div></div>`;
       } else if (fn === "BDH") {
         const field = args[1] || "PX_LAST", start = args[2] || "", end = args[3] || "";
         const qs = start ? `&start=${start}&end=${end}` : "&period=1y";
         const r = await getJSON(`/api/excel/bdh?ticker=${ticker}&field=${encodeURIComponent(field)}${qs}`);
         xlsRows = r.rows;
-        $("xls-out").innerHTML = `<p class="hint">${r.ticker} · ${r.field} · ${r.n}개 관측치 (최근 20개 표시, 전체는 CSV)</p>`
+        $("xls-out").innerHTML = `<p class="hint">${esc(r.ticker)} · ${esc(r.field)} · ${esc(r.n)}개 관측치 (최근 20개 표시, 전체는 CSV)</p>`
           + renderXlsTable(r.rows.slice(-20));
         $("btn-xls-csv").style.display = "inline-block";
       } else {
         const r = await getJSON(`/api/excel/bds?ticker=${ticker}&item=${encodeURIComponent(args[1] || "FINANCIALS_ANNUAL")}`);
         xlsRows = r.rows;
-        $("xls-out").innerHTML = `<p class="hint">${r.ticker} · ${r.item}</p>` + renderXlsTable(r.rows);
+        $("xls-out").innerHTML = `<p class="hint">${esc(r.ticker)} · ${esc(r.item)}</p>` + renderXlsTable(r.rows);
         $("btn-xls-csv").style.display = "inline-block";
       }
     }
